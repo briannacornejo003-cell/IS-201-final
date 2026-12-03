@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins&display=swap');
+
+body {
+    background-color: #FAF7F2;
+    font-family: 'Poppins', sans-serif;
+    color: #403536;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.subtitle {
+    color: #86545E;
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #86545E;
+    font-size: 42px;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    color: #86545E;
+    font-size: 26px;
+}
+
+.intro {
+    color: #86545E;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+#quiz, #result {
+    background-color: #FFFCFA;
+    border: 1px solid #EACDD2;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 5px 20px rgba(134, 84, 94, 0.10);
+}
+
+#progress {
+    color: #86545E;
+    font-size: 14px;
+}
+
+.progress-bar {
+    background-color: #F7EBED;
+    height: 8px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    background-color: #86545E;
+    width: 20%;
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.answer {
+    display: block;
+    width: 100%;
+    background-color: #F7EBED;
+    color: #403536;
+    border: 1px solid #EACDD2;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 12px 0;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.answer:hover {
+    background-color: #EACDD2;
+}
+
+.answer.selected {
+    background-color: #86545E;
+    color: white;
+}
+
+#next-button, .restart-button {
+    background-color: #86545E;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 14px 30px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#next-button:hover, .restart-button:hover {
+    background-color: #403536;
+}
+
+#next-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #86545E;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}

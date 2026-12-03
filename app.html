@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find your perfect workout</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="container">
+        <p class="subtitle">MOVEMENT & WELLNESS</p>
+
+        <h1>Find Your Perfect Workout</h1>
+
+        <p class="intro">
+            Discover movement that matches your mood,
+            energy, and fitness goals.
+        </p>
+
+        <div id="quiz">
+
+            <p id="progress">Question 1 of 5</p>
+
+            <div class="progress-bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1">
+                <div id="progress-fill"></div>
+            </div>
+
+            <h2 id="question"></h2>
+
+            <div id="answers"></div>
+
+            <button id="next-button">Next Question</button>
+
+        </div>
+
+        <div id="result" hidden></div>
+
+        <a href="scratch.html" class="back-link">
+            &larr; Back to My Fitness Journey
+        </a>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                prompt: 'What kind of movement sounds best today?',
+                answers: [
+                    ['A calm stretch and reset', 'yoga'],
+                    ['A steady walk outdoors', 'walking'],
+                    ['A focused strength session', 'strength'],
+                    ['A fun, upbeat class', 'dance']
+                ]
+            },
+            {
+                prompt: 'How much energy do you have right now?',
+                answers: [
+                    ['Low; I want something gentle', 'yoga'],
+                    ['Some; a walk feels right', 'walking'],
+                    ['A lot; I want a challenge', 'strength'],
+                    ['I want music and movement', 'dance']
+                ]
+            },
+            {
+                prompt: 'What would you most like to focus on?',
+                answers: [
+                    ['Flexibility and balance', 'yoga'],
+                    ['Building a consistent habit', 'walking'],
+                    ['Building strength', 'strength'],
+                    ['Cardio and coordination', 'dance']
+                ]
+            },
+            {
+                prompt: 'Where would you rather work out?',
+                answers: [
+                    ['At home, on a mat', 'yoga'],
+                    ['Outside in my neighborhood', 'walking'],
+                    ['At a gym or with weights', 'strength'],
+                    ['In a group class', 'dance']
+                ]
+            },
+            {
+                prompt: 'How do you want to feel afterward?',
+                answers: [
+                    ['Calm and centered', 'yoga'],
+                    ['Refreshed and clear-headed', 'walking'],
+                    ['Strong and accomplished', 'strength'],
+                    ['Energized and uplifted', 'dance']
+                ]
+            }
+        ];
+
+        const recommendations = {
+            yoga: 'Try a gentle yoga or stretching session.',
+            walking: 'A brisk outdoor walk could be a great fit.',
+            strength: 'Try a beginner-friendly strength workout.',
+            dance: 'A dance-cardio or upbeat group class may suit you.'
+        };
+        const progressText = document.getElementById('progress');
+        const progressBar = document.querySelector('.progress-bar');
+        const progressFill = document.getElementById('progress-fill');
+        const questionHeading = document.getElementById('question');
+        const answersContainer = document.getElementById('answers');
+        const nextButton = document.getElementById('next-button');
+        const quizPanel = document.getElementById('quiz');
+        const resultPanel = document.getElementById('result');
+        const scores = { yoga: 0, walking: 0, strength: 0, dance: 0 };
+        let questionIndex = 0;
+        let selectedType = null;
+
+        function showQuestion() {
+            const currentQuestion = questions[questionIndex];
+            progressText.textContent = `Question ${questionIndex + 1} of ${questions.length}`;
+            progressBar.setAttribute('aria-valuenow', String(questionIndex + 1));
+            progressFill.style.width = `${((questionIndex + 1) / questions.length) * 100}%`;
+            questionHeading.textContent = currentQuestion.prompt;
+            answersContainer.replaceChildren();
+            selectedType = null;
+            nextButton.disabled = true;
+            nextButton.textContent = questionIndex === questions.length - 1 ? 'See My Match' : 'Next Question';
+
+            currentQuestion.answers.forEach(([label, type]) => {
+                const answerButton = document.createElement('button');
+                answerButton.type = 'button';
+                answerButton.className = 'answer';
+                answerButton.textContent = label;
+                answerButton.setAttribute('aria-pressed', 'false');
+                answerButton.addEventListener('click', () => {
+                    answersContainer.querySelectorAll('.answer').forEach((button) => {
+                        button.classList.remove('selected');
+                        button.setAttribute('aria-pressed', 'false');
+                    });
+                    answerButton.classList.add('selected');
+                    answerButton.setAttribute('aria-pressed', 'true');
+                    selectedType = type;
+                    nextButton.disabled = false;
+                });
+                answersContainer.append(answerButton);
+            });
+        }
+
+        function showResult() {
+            const winningType = Object.keys(scores).reduce((best, type) => (
+                scores[type] > scores[best] ? type : best
+            ));
+            const heading = document.createElement('h2');
+            const message = document.createElement('p');
+            const restartButton = document.createElement('button');
+            heading.textContent = 'Your Movement Match';
+            message.textContent = recommendations[winningType];
+            restartButton.type = 'button';
+            restartButton.className = 'restart-button';
+            restartButton.textContent = 'Start Again';
+            restartButton.addEventListener('click', () => {
+                questionIndex = 0;
+                Object.keys(scores).forEach((type) => { scores[type] = 0; });
+                resultPanel.hidden = true;
+                quizPanel.hidden = false;
+                showQuestion();
+            });
+            resultPanel.replaceChildren(heading, message, restartButton);
+            quizPanel.hidden = true;
+            resultPanel.hidden = false;
+        }
+
+        nextButton.addEventListener('click', () => {
+            if (!selectedType) return;
+            scores[selectedType] += 1;
+            questionIndex += 1;
+            if (questionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        showQuestion();
+    </script>
+</body>
+</html>
